@@ -1,0 +1,91 @@
+py -3.10 recognize_and_notify.py
+py -3.10 bot_handler.py
+
+# 0) Что нужно
+
+* Windows 10/11 x64
+* Встроенная/USB-камера
+* **Python 3.10.x (x64!)** — под него безболезненно ставится `face_recognition`/`dlib`
+
+# 1) Клонируем/копируем проект
+
+Скопируй папку проекта на новый ПК, например `D:\projects\facebot`.
+
+Открой **CMD** и перейди в папку:
+
+```bat
+cd /d D:\projects\facebot
+```
+
+# 2) Устанавливаем Python 3.10
+
+* Скачай и поставь **Python 3.10.x (Windows x86-64)** с галочкой **“Add Python to PATH”**.
+  Если на ПК уже стоит другой Python — не мешает.
+
+Проверь:
+
+```bat
+python --version
+```
+
+Должно показать `3.10.x`. Если нет — запусти `py -3.10` вместо `python` в командах ниже.
+
+# 3) Создаём виртуальное окружение и ставим зависимости
+
+```bat
+python -m venv .venv
+call .venv\Scripts\activate
+python -m pip install --upgrade pip setuptools wheel
+pip install numpy==1.24.4 opencv-python pillow requests python-dotenv
+```
+
+### Установка face\_recognition / dlib
+
+Сначала пробуем обычную установку:
+
+```bat
+pip install face-recognition==1.3.0 dlib==19.24.2
+```
+
+Если dlib не ставится (ругается на компиляцию):
+
+* Вариант А (обычно срабатывает):
+
+  ```bat
+  pip install dlib-bin==19.24.2
+  pip install face-recognition==1.3.0
+  ```
+* Вариант Б (если нужен wheel вручную): скачай wheel dlib под **cp310-win\_amd64** и установи:
+
+  ```bat
+  pip install D:\path\to\dlib-19.24.2-cp310-cp310-win_amd64.whl
+  pip install face-recognition==1.3.0
+  ```
+
+Проверка:
+
+```bat
+python -c "import cv2, face_recognition; print('OK')"
+```
+
+# 4) Настраиваем .env
+
+Создай файл `.env` в корне проекта:
+
+```bat
+echo TELEGRAM_BOT_TOKEN=123456:ABCDEF > .env
+echo ADMIN_CHAT_ID=123456789 >> .env
+```
+
+* `TELEGRAM_BOT_TOKEN` — токен твоего бота.
+* `ADMIN_CHAT_ID` — твой личный чат id (куда слать уведомления).
+
+# 5) Удобный автозапуск (bat)
+
+откройте двойным кликом run_all.bat
+
+# 6) Быстрый чек-лист
+
+* Бот в Telegram отвечает на `/start`? — ок.
+* В окне распознавания видишь превью с рамкой? — камера работает.
+* При неизвестном лице в Telegram приходит альбом с кнопками 1/2/3 и **“🚫 Ігнорувати пакет”**? — всё подключено.
