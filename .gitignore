@@ -1,0 +1,8 @@
+﻿.env
+clients.db
+pending_photos/
+seen_photos/
+client_photos/
+exports/
+__pycache__/
+*.pyc
